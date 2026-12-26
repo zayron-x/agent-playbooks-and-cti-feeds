@@ -1,0 +1,80 @@
+{
+  "name": "ZAYRON-X Deterministic CVE SSVC & Fake-PoC Triage (Shuffle SOAR)",
+  "description": "Enriches incoming CVE alerts via ZAYRON-X Hosted Remote MCP (triage_cve_ssvc + verify_github_poc) and routes PATCH_NOW / SUSPECTED_FAKE_POC verdicts cleanly.",
+  "schema_version": "1.0",
+  "tags": [
+    "zayron-x",
+    "mcp",
+    "cisa-kev",
+    "ssvc",
+    "fake-poc",
+    "soc-automation"
+  ],
+  "triggers": [
+    {
+      "id": "trigger-cve-webhook",
+      "name": "Incoming CVE or Advisory Alert Webhook",
+      "type": "WEBHOOK",
+      "parameters": {
+        "expected_payload": {
+          "cve_id": "CVE-2026-111497",
+          "source": "siem_or_scanner"
+        }
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "step-triage-cve-ssvc",
+      "name": "ZAYRON-X MCP triage_cve_ssvc",
+      "app": "http",
+      "action": "POST",
+      "url": "https://mcp.zayron-x.co/mcp",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json, text/event-stream",
+        "Authorization": "Bearer $ZAYRON_API_KEY"
+      },
+      "body": {
+        "jsonrpc": "2.0",
+        "id": "shuffle-ssvc-1",
+        "method": "tools/call",
+        "params": {
+          "name": "triage_cve_ssvc",
+          "arguments": {
+            "cve_id": "$exec.cve_id",
+            "detail_level": "verdict_only"
+          }
+        }
+      }
+    },
+    {
+      "id": "step-verify-github-poc",
+      "name": "ZAYRON-X MCP verify_github_poc",
+      "app": "http",
+      "action": "POST",
+      "url": "https://mcp.zayron-x.co/mcp",
+      "headers": {
+        "Content-Type": "application/json",
+        "Accept": "application/json, text/event-stream",
+        "Authorization": "Bearer $ZAYRON_API_KEY"
+      },
+      "body": {
+        "jsonrpc": "2.0",
+        "id": "shuffle-poc-2",
+        "method": "tools/call",
+        "params": {
+          "name": "verify_github_poc",
+          "arguments": {
+            "cve_id": "$exec.cve_id",
+            "detail_level": "verdict_only"
+          }
+        }
+      }
+    }
+  ],
+  "error_handling": {
+    "http_401": "Verify ZAYRON_API_KEY secret in Shuffle environment (free $0 Discovery key at https://zayron-x.co/developers).",
+    "http_429": "HTTP 429 MONTHLY_CREDIT_CAP_EXCEEDED — pause automated calls until quota reset or upgrade tier at https://zayron-x.co/pricing."
+  }
+}

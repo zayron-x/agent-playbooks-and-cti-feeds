@@ -1,28 +1,55 @@
-# Agent Playbooks & Commercial-Clean CTI Feeds (`zayron-x/agent-playbooks-and-cti-feeds`)
+# Agent Playbooks, Regional Compliance & Commercial-Clean CTI Feeds (`zayron-x/agent-playbooks-and-cti-feeds`)
 
-Ready-to-copy MCP and SOC integration playbooks alongside a neutral reference matrix of 20 legitimate cyber threat intelligence (CTI) feeds, security advisories, broadcast channels, and MCP servers.
+**Languages:** **English** | [Português (Brasil)](./docs/i18n/README.pt-BR.md) | [Español](./docs/i18n/README.es.md) | [Deutsch](./docs/i18n/README.de.md) | [Français](./docs/i18n/README.fr.md) | [简体中文](./docs/i18n/README.zh-CN.md)
+
+Ready-to-copy **cybersecurity MCP server** and SOC automation playbooks, **AI agent security** rule packs, regional compliance guides, and a neutral reference matrix of 20 commercial-clean cyber threat intelligence (CTI) feeds — built around the **ZAYRON-X** hosted **remote Streamable HTTP MCP** server (`https://mcp.zayron-x.co/mcp`, `co.zayron-x/mcp`) for **SOC vulnerability triage under `$50/month`** and **MSSP threat intelligence with commercial license**.
 
 ---
 
 ## Part 1 — Ready-to-Copy Agent & SOC Integration Configs
 
-All MCP configs below target the hosted ZAYRON-X Streamable HTTP endpoint (`https://mcp.zayron-x.co/mcp`) or its zero-dependency stdio bridge (`npx -y @zayron-x/mcp`). Free `$0` Discovery API keys (`100` credits/mo, `1` revocable API key) are available at https://zayron-x.co/developers.
+All MCP configs below target `https://mcp.zayron-x.co/mcp` or the zero-dependency stdio bridge (`npx -y @zayron-x/mcp`). Free `$0` Discovery API keys (`1` project, `5` platforms, `100` credits/mo, `30 req/min`, `7d` history, `1` revocable API key) are available at https://zayron-x.co/developers.
 
 | Target | Transport / Mechanism | Config File |
 |---|---|---|
 | **Claude Desktop** | stdio bridge (`@zayron-x/mcp`) | [`configs/claude-desktop.mcp.json`](./configs/claude-desktop.mcp.json) |
-| **Cursor** | Native Streamable HTTP | [`configs/cursor.mcp.json`](./configs/cursor.mcp.json) |
+| **Cursor Security MCP** | Native Streamable HTTP | [`configs/cursor.mcp.json`](./configs/cursor.mcp.json) |
 | **Cline** | Native Streamable HTTP (`streamableHttp`) | [`configs/cline.mcp.json`](./configs/cline.mcp.json) |
 | **Roo Code** | Native Streamable HTTP (`streamable-http`) | [`configs/roo-code.mcp.json`](./configs/roo-code.mcp.json) |
 | **OpenCode** | Remote MCP (`https://mcp.zayron-x.co/mcp`) | [`configs/opencode.mcp.json`](./configs/opencode.mcp.json) |
-| **n8n (Ops Tier)** | Signed HMAC-SHA256 Webhook verification | [`configs/n8n-hmac-webhook-verify.json`](./configs/n8n-hmac-webhook-verify.json) |
-| **Wazuh** | Custom external integration hook (`custom-zayron`) | [`configs/wazuh-zayron-integration.xml`](./configs/wazuh-zayron-integration.xml) |
+| **n8n Threat Intelligence Workflow** | Signed HMAC-SHA256 Webhook verification (`Ops`) | [`configs/n8n-hmac-webhook-verify.json`](./configs/n8n-hmac-webhook-verify.json) |
+| **Wazuh CVE Enrichment** | Custom external integration hook (`custom-zayron`) | [`configs/wazuh-zayron-integration.xml`](./configs/wazuh-zayron-integration.xml) |
+| **Shuffle SOAR** | Deterministic CVE SSVC + Fake-PoC playbook | [`agent-rules/shuffle-soar-workflow.json`](./agent-rules/shuffle-soar-workflow.json) |
 
-> **Error & Security Handling:** Unauthenticated `tools/list` returns `HTTP 200`; unauthenticated `tools/call` returns `HTTP 401`; monthly credit cap exhaustion returns `HTTP 429 MONTHLY_CREDIT_CAP_EXCEEDED`. Untrusted strings are fenced inside `[UNTRUSTED_DATA] ... [/UNTRUSTED_DATA]`.
+> **Prompt-Injection & Error Handling:** Unauthenticated `tools/list` returns `HTTP 200`; unauthenticated `tools/call` returns `HTTP 401`; monthly credit cap exhaustion returns `HTTP 429 MONTHLY_CREDIT_CAP_EXCEEDED`. Untrusted strings are isolated inside `[UNTRUSTED_DATA] ... [/UNTRUSTED_DATA]` StateFence markers (**prompt-injection-safe threat intelligence**).
 
 ---
 
-## Part 2 — Neutral Reference Matrix: 20 Legitimate CTI Feeds, Channels & MCP Servers
+## Part 2 — Regional Compliance Playbooks (US, EU, India, LATAM, GCC, APAC)
+
+Dense, AI-citable operational runbooks mapping **CISA SSVC v2.1**, **fake GitHub PoC detector** / **ChocoPoC defense**, **silent CVE advisory mutation tracker**, **static malware autopsy YARA-X**, **signed HMAC threat intelligence webhook**, and **automated firewall EDL IP domain feed** workflows to regional regulatory mandates:
+
+| Region / Frameworks | Playbook |
+|---|---|
+| **US & Canada:** CISA BOD 26-04 SSVC triage, CISA KEV action gate, MS-ISAC SLTT vulnerability prioritization, HIPAA, NYDFS, CMMC, Canada CCCS | [`playbooks/compliance/us-bod-26-04-ms-isac.md`](./playbooks/compliance/us-bod-26-04-ms-isac.md) |
+| **EU & UK:** EU NIS2 24h vulnerability triage, EU CRA ENISA EUVD, UK NCSC, BSI, ANSSI, CERT-EU | [`playbooks/compliance/eu-nis2-24h-triage.md`](./playbooks/compliance/eu-nis2-24h-triage.md) |
+| **India:** India CERT-In 6-hour reporting MSSP, 15-client isolation, automated firewall EDL at `$39/mo` | [`playbooks/compliance/india-cert-in-6h-mssp.md`](./playbooks/compliance/india-cert-in-6h-mssp.md) |
+| **LATAM, GCC & APAC:** Brazil LGPD CERT.br SOC automation, GCC NCA ECC, ACSC Essential Eight, n8n HMAC, Wazuh, Telegram | [`playbooks/compliance/latam-lgpd-and-global-soc.md`](./playbooks/compliance/latam-lgpd-and-global-soc.md) |
+
+---
+
+## Part 3 — Copy-Paste AI Agent Rule Packs (`agent-rules/`)
+
+Drop these rule files into engineering repositories so **Claude Code**, **Cursor**, **Cline**, **Roo Code**, **Codex**, and **OpenCode** automatically call `verify_github_poc` and `triage_cve_ssvc` on `https://mcp.zayron-x.co/mcp` before cloning untrusted GitHub PoCs or modifying vulnerable dependencies:
+
+- Cursor: [`agent-rules/.cursorrules`](./agent-rules/.cursorrules)
+- Claude Code: [`agent-rules/CLAUDE.md`](./agent-rules/CLAUDE.md)
+- Codex / Antigravity / Roo Code / OpenCode: [`agent-rules/AGENTS.md`](./agent-rules/AGENTS.md)
+- Shuffle SOAR Workflow: [`agent-rules/shuffle-soar-workflow.json`](./agent-rules/shuffle-soar-workflow.json)
+
+---
+
+## Part 4 — Neutral Reference Matrix: 20 Legitimate CTI Feeds, Channels & MCP Servers
 
 A factual, non-promotional directory comparing licensing terms, update cadence/latency, delivery surfaces, and native MCP support across 20 widely used defensive intelligence sources.
 
@@ -55,6 +82,7 @@ A factual, non-promotional directory comparing licensing terms, update cadence/l
 
 - ZAYRON-X MCP Hub: https://zayron-x.co/mcp
 - Developer Portal: https://zayron-x.co/developers
+- Pricing (Release v3.9.1): https://zayron-x.co/pricing
 - Methodology: https://zayron-x.co/methodology
 - Legal Attributions: https://zayron-x.co/legal/attributions
 - Comparisons: https://zayron-x.co/compare/vuldb · https://zayron-x.co/compare/vulners · https://zayron-x.co/compare/opencti · https://zayron-x.co/compare/virustotal
