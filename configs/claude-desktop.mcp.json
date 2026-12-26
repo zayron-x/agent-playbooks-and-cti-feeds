@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "zayron-x": {
+      "command": "npx",
+      "args": ["-y", "@zayron-x/mcp"],
+      "env": {
+        "ZAYRON_API_KEY": "zx_live_REPLACE_ME",
+        "ZAYRON_MCP_URL": "https://mcp.zayron-x.co/mcp"
+      }
+    }
+  }
+}

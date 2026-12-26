@@ -1,0 +1,11 @@
+<!-- Add inside /var/ossec/etc/ossec.conf on your Wazuh Manager -->
+<ossec_config>
+  <integration>
+    <name>custom-zayron-x</name>
+    <hook_url>https://mcp.zayron-x.co/mcp</hook_url>
+    <api_key>zx_live_REPLACE_ME</api_key>
+    <level>10</level>
+    <group>vulnerability-detector,syscheck,malware</group>
+    <alert_format>json</alert_format>
+  </integration>
+</ossec_config>

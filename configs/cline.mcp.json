@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "zayron-x": {
+      "url": "https://mcp.zayron-x.co/mcp",
+      "transportType": "streamableHttp",
+      "headers": {
+        "Authorization": "Bearer zx_live_REPLACE_ME"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "triage_cve_ssvc",
+        "verify_github_poc",
+        "check_advisory_mutations",
+        "search_threat_intel"
+      ]
+    }
+  }
+}

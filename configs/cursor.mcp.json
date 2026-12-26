@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "zayron-x": {
+      "url": "https://mcp.zayron-x.co/mcp",
+      "headers": {
+        "Authorization": "Bearer zx_live_REPLACE_ME"
+      }
+    }
+  }
+}

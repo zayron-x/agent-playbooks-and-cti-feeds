@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "zayron-x": {
+      "type": "remote",
+      "url": "https://mcp.zayron-x.co/mcp",
+      "headers": {
+        "Authorization": "Bearer {env:ZAYRON_API_KEY}"
+      },
+      "enabled": true
+    }
+  }
+}

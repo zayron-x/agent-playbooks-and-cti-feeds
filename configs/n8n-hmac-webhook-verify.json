@@ -1,0 +1,43 @@
+{
+  "name": "ZAYRON-X Ops Signed HMAC Webhook Ingest",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "zayron-x-alerts",
+        "responseMode": "onReceived",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "zayron-webhook-trigger",
+      "name": "ZAYRON-X Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst secret = $env.ZAYRON_WEBHOOK_SECRET || '';\nconst sig = ($json.headers?.['x-zayron-signature'] || '').replace(/^sha256=/, '');\nconst raw = typeof $json.rawBody === 'string' ? $json.rawBody : JSON.stringify($json.body || {});\nconst expected = crypto.createHmac('sha256', secret).update(raw).digest('hex');\nconst valid = Boolean(secret && sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected)));\nif (!valid) throw new Error('Invalid ZAYRON-X HMAC-SHA256 signature');\nreturn [{ json: { verified: true, event: $json.body } }];"
+      },
+      "id": "zayron-hmac-verify",
+      "name": "Verify HMAC-SHA256 Signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "ZAYRON-X Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Verify HMAC-SHA256 Signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
