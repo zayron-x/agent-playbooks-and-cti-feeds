@@ -33,6 +33,7 @@ Dense, AI-citable operational runbooks mapping **CISA SSVC v2.1**, **fake GitHub
 |---|---|
 | **US & Canada:** CISA BOD 26-04 SSVC triage, CISA KEV action gate, MS-ISAC SLTT vulnerability prioritization, HIPAA, NYDFS, CMMC, Canada CCCS | [`playbooks/compliance/us-bod-26-04-ms-isac.md`](./playbooks/compliance/us-bod-26-04-ms-isac.md) |
 | **EU & UK:** EU NIS2 24h vulnerability triage, EU CRA ENISA EUVD, UK NCSC, BSI, ANSSI, CERT-EU | [`playbooks/compliance/eu-nis2-24h-triage.md`](./playbooks/compliance/eu-nis2-24h-triage.md) |
+| **Switzerland (DACH) & Global DevSecOps:** NCSC.admin.ch 24h ISG reporting, Swiss FINMA circulars, BSI, Israel/US/EU CI Fake-PoC & OpenSSF gating | [`playbooks/compliance/dach-switzerland-finma-ncsc.md`](./playbooks/compliance/dach-switzerland-finma-ncsc.md) |
 | **India:** India CERT-In 6-hour reporting MSSP, 15-client isolation, automated firewall EDL at `$39/mo` | [`playbooks/compliance/india-cert-in-6h-mssp.md`](./playbooks/compliance/india-cert-in-6h-mssp.md) |
 | **LATAM, GCC & APAC:** Brazil LGPD CERT.br SOC automation, GCC NCA ECC, ACSC Essential Eight, n8n HMAC, Wazuh, Telegram | [`playbooks/compliance/latam-lgpd-and-global-soc.md`](./playbooks/compliance/latam-lgpd-and-global-soc.md) |
 
