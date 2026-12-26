@@ -42,7 +42,7 @@ docker run --rm -i -e ZAYRON_API_KEY=zx_live_... ghcr.io/zayron-x/mcp:latest
 
 ## 商业合规数据源
 
-严格仅采用商业许可清晰的数据源：**CISA KEV**、**CVE List v5**、**GHSA**、**OpenSSF Malicious Packages**、**MSRC**、**CERT-EU**、**Red Hat** 与 **ZAYRON-X 0052 Fake-PoC**。完整声明：https://zayron-x.co/legal/attributions。
+严格仅采用商业许可清晰的数据源：**CISA KEV**、**CVE List v5**、**GHSA**、**OpenSSF Malicious Packages**、**MSRC**、**CERT-EU**、**Red Hat** 与 **ZAYRON-X 0052 Fake-PoC**。完整声明：[https://zayron-x.co/legal/attributions](https://zayron-x.co/legal/attributions) 。
 
 ## 相关剧本与规则包
 
